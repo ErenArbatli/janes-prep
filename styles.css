@@ -126,6 +126,15 @@ progress::-moz-progress-bar { border-radius: 100px; background: var(--teal); }
 .reading-card .check-control { font-size: .83rem; }
 .link-list { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-block: 8px 12px; }
 .source-link { font-size: .84rem; font-weight: 650; }
+.interviewer-panel .eyebrow { margin-top: 0; }
+.interviewer-panel .attribution { font-weight: 650; }
+.recruiter-call { border-top: 1px solid var(--line); margin-bottom: 0; padding-top: 12px; }
+.briefing-grid .link-list { margin-bottom: 0; }
+.briefing-advice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 22px; margin-bottom: 0; }
+.briefing-advice dt { font-weight: 720; }
+.briefing-advice dd { color: var(--muted); margin: 4px 0 0; }
+.briefing-questions { margin-block: 12px; }
+.briefing-questions li + li { margin-top: 6px; }
 .select-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-block: 12px; }
 .select-control { display: grid; gap: 4px; color: var(--ink); font-size: .86rem; font-weight: 650; }
 .select-control select { color: var(--ink); background: #f8faf7; border: 1px solid #b6cabe; border-radius: 8px; min-height: 38px; padding: 6px 9px; }
@@ -171,6 +180,10 @@ textarea { display: block; width: 100%; min-height: 90px; padding: 10px; resize:
 .vacancy-feature { max-width: 820px; }
 .status { position: fixed; bottom: 18px; right: 18px; z-index: 5; max-width: min(380px, calc(100% - 36px)); background: var(--dark); color: #fff; padding: 9px 14px; border-radius: 8px; font-size: .87rem; box-shadow: 0 4px 16px #19383130; }
 
+@media (min-width: 1160px) {
+  .briefing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1080px) {
   .shell { grid-template-columns: 205px minmax(0, 1fr); }
   .sidebar { padding-inline: 14px; }
@@ -192,7 +205,7 @@ textarea { display: block; width: 100%; min-height: 90px; padding: 10px; resize:
 }
 
 @media (max-width: 560px) {
-  .dashboard, .schedule-layout, .card-grid, .rating-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard, .schedule-layout, .card-grid, .rating-grid, .briefing-advice { grid-template-columns: minmax(0, 1fr); }
   .selected-day { grid-row: 1; position: static; }
   .hero { align-items: flex-start; flex-direction: column; gap: 14px; padding: 24px 19px; }
   .evening-panel { flex-direction: column; align-items: flex-start; }

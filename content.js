@@ -1,8 +1,9 @@
 // Edit this file to update the schedule, reading list, and interview practice.
 window.PREP = {
   interviewDate: '2026-12-08',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-28',
   timeZone: 'Europe/London',
+  recruiterCall: 'For an introductory talent acquisition call, prepare to explain your interest, relevant experience and availability. Ask how Janes assesses research skills in the next stage.',
   vacancyUrl: 'https://www.glassdoor.co.uk/job-listing/research-analyst-central-asia-and-cis-janes-JV_IC3314108_KO0,37_KE38,43.htm?jl=1010318344645',
   documents: [],
   days: [
@@ -18,7 +19,7 @@ window.PREP = {
       date: '2026-11-28', stage: 'Role and fit', title: 'Learn how Janes works', minutes: 45,
       goal: 'Explain the difference between updating a country baseline and assessing what has changed today.',
       tasks: [
-        ['products', 'Read the Janes product and source verification pieces.', 'reading/janes-method', 'Janes reading'],
+        ['products', 'Read the interviewer and company briefing and rehearse a one-minute answer to “Why Janes?”', 'briefing', 'Janes briefing'],
         ['practical', 'Record your current commitments, realistic start date and Croydon working arrangements.', 'notes', 'Interview notes'],
       ],
     },

@@ -5,7 +5,7 @@ const main = document.querySelector('#main');
 const status = document.querySelector('#status');
 const STORAGE_KEY = 'janes-interview-prep-v1';
 const INTERVIEW = prep.interviewDate;
-const sections = ['today', 'schedule', 'reading', 'region', 'mock', 'notes', 'vacancy'];
+const sections = ['today', 'schedule', 'briefing', 'reading', 'region', 'mock', 'notes', 'vacancy'];
 const readingGroups = [
   ['all', 'All readings'], ['regional', 'Regional politics'], ['country', 'Country reports'],
   ['security', 'Security'], ['infrastructure', 'Infrastructure'], ['janes-method', 'Janes'], ['news', 'News watch'],
@@ -152,6 +152,7 @@ function showToday() {
         <div id="today-progress">${progress(Object.keys(state.tasks).length, taskKeys.size, 'Plan tasks')}
         ${progress(coreReadings.filter(item => state.readings[item.id]).length, coreReadings.length, 'Core readings')}</div>
         <div class="quick-links">
+          <a href="#briefing">Read the Janes and interviewer briefing <span aria-hidden="true">→</span></a>
           <a href="#reading">Open the reading list <span aria-hidden="true">→</span></a>
           <a href="#mock">Practise an answer <span aria-hidden="true">→</span></a>
           <a href="#notes">Open interview notes <span aria-hidden="true">→</span></a>
@@ -179,6 +180,40 @@ function showSchedule(option) {
         <h2>${esc(day.title)}</h2><p class="muted">${esc(day.goal)}</p>${taskRows(day)}
       </section>
     </div>`;
+}
+
+function briefingSources(sources) {
+  return `<div class="link-list">${sources.map(([label, url]) => webLink(url, label, 'source-link')).join('')}</div>`;
+}
+
+function showBriefing() {
+  const { interviewer, company, preparation, sample, example, questions } = window.BRIEFING;
+  return `${intro('Janes and your interviewer', 'Use this briefing to prepare a specific reason for joining Janes, two examples from your work and questions for the recruiter.')}
+    <section class="panel interviewer-panel" aria-labelledby="interviewer-title">
+      <p class="eyebrow">Interviewer</p><h2 id="interviewer-title">${esc(interviewer.name)}</h2>
+      <p class="attribution">${esc(interviewer.role)}</p><p>${esc(interviewer.profile)}</p>
+      ${briefingSources(interviewer.sources)}
+      <p class="recruiter-call">${esc(prep.recruiterCall)}</p>
+    </section>
+    <section class="section-space" aria-labelledby="company-title"><h2 id="company-title">What to know about Janes</h2>
+      <div class="card-grid briefing-grid">${company.map(item => `<article class="panel"><h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>${briefingSources(item.sources)}</article>`).join('')}</div>
+      <div class="link-list"><a class="source-link" href="#reading/janes-method">Janes methods readings</a>
+        <a class="source-link" href="#vacancy">Vacancy summary and original listing</a></div>
+    </section>
+    <section class="panel section-space" aria-labelledby="preparation-title"><h2 id="preparation-title">What to prepare for the call</h2>
+      <dl class="briefing-advice">${preparation.map(item => `<div><dt>${esc(item.title)}</dt><dd>${esc(item.text)}</dd></div>`).join('')}</dl>
+    </section>
+    <section class="section-space card-grid" aria-label="Practice examples">
+      <article class="panel"><h3>A starting point for “Why Janes?”</h3><p class="example-answer">${esc(sample)}</p>
+        <p>Use your own words and add a brief example of work you did.</p>
+        <a class="button quiet" href="#mock/first">Rehearse in the mock <span aria-hidden="true">→</span></a></article>
+      <article class="panel"><h3>A regional example to practise</h3><p>${esc(example.text)}</p>${briefingSources(example.sources)}</article>
+    </section>
+    <section class="panel section-space" aria-labelledby="questions-title"><h2 id="questions-title">Questions to ask</h2>
+      <ul class="briefing-questions">${questions.map(question => `<li>${esc(question)}</li>`).join('')}</ul>
+      <a class="button quiet" href="#notes">Add questions to interview notes <span aria-hidden="true">→</span></a>
+    </section>`;
 }
 
 function showReading(option) {
@@ -296,7 +331,7 @@ function showVacancy() {
     <section class="section-space panel"><h2>Word documents</h2><p>The interview pack and reading guide are available to invited collaborators on GitHub.</p><a class="button quiet" href="https://github.com/ErenArbatli/janes-interview-prep/tree/main/site/documents" target="_blank" rel="noopener noreferrer">Open Word files on GitHub ↗</a></section>`;
 }
 
-const views = { today: showToday, schedule: showSchedule, reading: showReading, region: showRegion, mock: showMock, notes: showNotes, vacancy: showVacancy };
+const views = { today: showToday, schedule: showSchedule, briefing: showBriefing, reading: showReading, region: showRegion, mock: showMock, notes: showNotes, vacancy: showVacancy };
 
 function render({ focus = false } = {}) {
   const [id, option] = route();

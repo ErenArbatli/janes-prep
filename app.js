@@ -182,7 +182,7 @@ function showSchedule(option) {
     </div>`;
 }
 
-function briefingSources(sources) {
+function referenceLinks(sources) {
   return `<div class="link-list">${sources.map(([label, url]) => webLink(url, label, 'source-link')).join('')}</div>`;
 }
 
@@ -192,12 +192,12 @@ function showBriefing() {
     <section class="panel interviewer-panel" aria-labelledby="interviewer-title">
       <p class="eyebrow">Interviewer</p><h2 id="interviewer-title">${esc(interviewer.name)}</h2>
       <p class="attribution">${esc(interviewer.role)}</p><p>${esc(interviewer.profile)}</p>
-      ${briefingSources(interviewer.sources)}
+      ${referenceLinks(interviewer.sources)}
       <p class="recruiter-call">${esc(prep.recruiterCall)}</p>
     </section>
     <section class="section-space" aria-labelledby="company-title"><h2 id="company-title">What to know about Janes</h2>
       <div class="card-grid briefing-grid">${company.map(item => `<article class="panel"><h3>${esc(item.title)}</h3>
-        <p>${esc(item.text)}</p>${briefingSources(item.sources)}</article>`).join('')}</div>
+        <p>${esc(item.text)}</p>${referenceLinks(item.sources)}</article>`).join('')}</div>
       <div class="link-list"><a class="source-link" href="#reading/janes-method">Janes methods readings</a>
         <a class="source-link" href="#vacancy">Vacancy summary and original listing</a></div>
     </section>
@@ -208,7 +208,7 @@ function showBriefing() {
       <article class="panel"><h3>A starting point for “Why Janes?”</h3><p class="example-answer">${esc(sample)}</p>
         <p>Use your own words and add a brief example of work you did.</p>
         <a class="button quiet" href="#mock/first">Rehearse in the mock <span aria-hidden="true">→</span></a></article>
-      <article class="panel"><h3>A regional example to practise</h3><p>${esc(example.text)}</p>${briefingSources(example.sources)}</article>
+      <article class="panel"><h3>A regional example to practise</h3><p>${esc(example.text)}</p>${referenceLinks(example.sources)}</article>
     </section>
     <section class="panel section-space" aria-labelledby="questions-title"><h2 id="questions-title">Questions to ask</h2>
       <ul class="briefing-questions">${questions.map(question => `<li>${esc(question)}</li>`).join('')}</ul>
@@ -323,10 +323,20 @@ function showNotes() {
 }
 
 function showVacancy() {
+  const { workday } = window.BRIEFING;
   return `${intro('Vacancy and prep files', 'Read the vacancy summary and find the original listing and prep documents.')}
     <section class="panel vacancy-feature"><p class="eyebrow">Janes · Croydon</p><h2>Research Analyst (Central Asia and CIS)</h2>
       <p>Open-source research on five Central Asian countries, with additional Russia and CIS coverage. The role covers country profiles, current risk assessments and event verification.</p>
       <div class="card-actions"><a class="button primary" href="vacancy.html">Saved vacancy summary</a>${webLink(prep.vacancyUrl, 'Original Glassdoor listing', 'button quiet')}</div>
+    </section>
+    <section class="panel section-space vacancy-feature" aria-labelledby="workday-title">
+      <h2 id="workday-title">An illustrative workday</h2>
+      <p class="muted">An example based on the vacancy and Janes’s published research workflow.</p>
+      ${workday.stages.map(([title, text]) => `<h3>${esc(title)}</h3><p>${esc(text)}</p>`).join('')}
+      <h3>Central Asia example</h3>
+      <p>${esc(workday.example)}</p>
+      <h3>Further reading</h3>
+      ${referenceLinks(workday.sources)}
     </section>
     <section class="section-space panel"><h2>Word documents</h2><p>The interview pack and reading guide are available to invited collaborators on GitHub.</p><a class="button quiet" href="https://github.com/ErenArbatli/janes-interview-prep/tree/main/site/documents" target="_blank" rel="noopener noreferrer">Open Word files on GitHub ↗</a></section>`;
 }

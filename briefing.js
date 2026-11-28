@@ -1,4 +1,4 @@
-// Public professional and company sources for the interview briefing.
+// Public professional, company and role sources for interview preparation.
 window.BRIEFING = {
   interviewer: {
     name: 'Petra Petró',
@@ -59,7 +59,23 @@ window.BRIEFING = {
       ['World Bank programme announcement', 'https://www.worldbank.org/en/news/press-release/2026/01/22/central-asia-regional-electricity-market-interconnectivity-and-trade-program'],
     ],
   },
+  workday: {
+    stages: [
+      ['Morning scan and priorities', 'Review official announcements and regional reporting, including Russian-language sources where useful. Flag developments that could affect national stability or have consequences for neighbouring countries.'],
+      ['Midday verification', 'Trace an important claim to its original source, seek independent corroboration and record what remains uncertain. Work with the Events Team where a development needs a verified record. Janes’s internal research platform preserves traceability back to the source.'],
+      ['Afternoon profile updates and analysis', 'On a quieter day, refresh a country profile or work on a longer research assignment. When a significant development warrants a quick assessment, help explain what happened, why it matters and what to watch next. Janes principal analyst Eleanor Keymer describes working across regional desks on analysis and briefings.'],
+    ],
+    example: 'When the World Bank approved a regional electricity trade programme in January 2026, its first phase included Kyrgyzstan, Tajikistan and Uzbekistan. An analyst could update the relevant infrastructure profiles with the confirmed decision, then assess what it could mean for energy security and identify what to track next, such as actual cross-border electricity flows.',
+    sources: [
+      ['Janes country profiles and stability indicators', 'https://www.janes.com/defence-intelligence-datasets/country-cbrn-profiles'],
+      ['Janes Events and analysis', 'https://www.janes.com/defence-intelligence-datasets/news-events-analysis'],
+      ['Janes research platform', 'https://www.janes.com/company/company-updates/bringing-the-single-intelligence-environment-to-life'],
+      ['Eleanor Keymer on working across regional desks', 'https://www.janes.com/company/life-at-janes/employee-story/eleanor-keymer-us'],
+      ['World Bank electricity trade programme', 'https://www.worldbank.org/en/news/press-release/2026/01/22/central-asia-regional-electricity-market-interconnectivity-and-trade-program'],
+    ],
+  },
   questions: [
+    'Could you walk me through a recent week on the team and tell me which pieces of work a new analyst would typically own?',
     'How would the new analyst divide their time at first between country profiles, current assessments and event verification?',
     'What will the next stage assess, and should I prepare a written, regional or language exercise?',
     'What is the expected attendance in Croydon, and what salary range has been budgeted for the role?',
